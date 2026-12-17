@@ -21,7 +21,12 @@ LIMIT = 140
 
 
 def check(line):
-    """Refuse anything that is not one short, complete line."""
+    """Refuse anything that is not one short, complete line.
+
+    The three beats must all survive: the quoted advice, the
+    confession that it was followed, and the lasting cost. A
+    line that drops any of them is a different, weaker joke.
+    """
     problems = []
     if "\n" in line or "\r" in line:
         problems.append("entry must stay on one line")
@@ -31,6 +36,9 @@ def check(line):
         problems.append(f"entry is {len(line)} chars, limit is {LIMIT}")
     if not line.endswith("."):
         problems.append("entry should end as a finished sentence")
+    for beat in ("wing the toast", "I did:", "only allowed to clap"):
+        if beat not in line:
+            problems.append(f"entry lost a beat: {beat!r}")
     return problems
 
 
